@@ -1,11 +1,11 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>Plate</title><style>
 html,body{margin:0;height:100%;background:#191919;color:#d6d0c8;font:17px Georgia,serif}
 iframe{display:block;border:0;width:100%;height:100%;color-scheme:dark}
-form{box-sizing:border-box;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
+#ask{box-sizing:border-box;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
 input{box-sizing:border-box;width:min(380px,100%);font:inherit;padding:10px 12px;border-radius:7px;border:1px solid #6b635c;background:#262422;color:inherit}
 button{font:inherit;padding:10px 20px;border:0;border-radius:7px;background:#a3182f;color:#fff;cursor:pointer}p{margin:0;max-width:26em}
 [hidden]{display:none!important}
-</style></head><body><form id="ask" hidden><p id="why">Paste your key to open the plate.</p><input id="key" type="password" autocomplete="current-password" aria-label="Your key"><button>Open</button></form><script>
+</style></head><body><div id="ask" hidden><p id="why">Paste your key to open the plate.</p><input id="key" type="password" autocomplete="current-password" aria-label="Your key"><button id="go" type="button">Open</button></div><script>
 // The scenes live in a private repository. This page holds none of them: it reads and saves them with the owner's key.
 const REPO='https://api.github.com/repos/osamud0505-max/cherry-stones-scenes/contents/';
 const store={get(){try{return localStorage.getItem('plate-key')}catch(e){return null}},set(v){try{v?localStorage.setItem('plate-key',v):localStorage.removeItem('plate-key')}catch(e){}}};
@@ -29,6 +29,12 @@ async function open(key){
 async function start(key){try{await open(key);store.set(key)}catch(e){console.error(e);
   const bad=[401,403,404].includes(e.status);if(e.status===401)store.set(null);document.getElementById('why').textContent=bad?'That key didn’t work. Check it and paste it again.':'The plate couldn’t load. Check your internet and try again.';
   if(!bad)document.getElementById('key').value=key;ask.hidden=false}}
-ask.onsubmit=e=>{e.preventDefault();const k=document.getElementById('key').value.trim();if(k)start(k)};
-const saved=store.get();saved?start(saved):ask.hidden=false;
+// Plain clicks and keys, not a form: a page that frames this one may block forms.
+const input=document.getElementById('key'),submit=()=>{const k=input.value.trim();if(k)start(k)};
+document.getElementById('go').onclick=submit;input.onkeydown=e=>{if(e.key==='Enter')submit()};
+// Pasting works anywhere on the page, not only in the box.
+document.addEventListener('paste',e=>{if(ask.hidden||e.target===input)return;const t=e.clipboardData&&e.clipboardData.getData('text');if(t){e.preventDefault();input.value=t.trim();input.focus()}});
+// The key can also come at the end of the address, as #key=...; that part is never sent to the server.
+const linked=new URLSearchParams(location.hash.slice(1)).get('key');
+const saved=linked||store.get();saved?start(saved):ask.hidden=false;
 </script></body></html>

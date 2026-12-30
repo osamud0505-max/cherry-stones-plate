@@ -111,15 +111,16 @@ form.innerHTML=`<h2>${s?'Change this scene':'New scene'}</h2>
 <label>The film in Thea’s head<textarea name="film" rows="2">${esc(n.film)}</textarea></label><label>What really happens<textarea name="real" rows="2">${esc(n.real)}</textarea></label>
 <fieldset><legend>Who’s in it</legend>${Object.entries(FACES).map(([k,f])=>`<label><input type="checkbox" name="who" value="${k}"${n.who.includes(k)?' checked':''}><img alt="" src="${f.img}">${esc(f.name)}</label>`).join('')}</fieldset>
 <div class="row"><label>Part<select name="part">${PARTS.map(p=>`<option${p===n.part?' selected':''}>${p}</option>`).join('')}</select></label><label>Place in that part<select name="pos"></select></label><label>How sure<select name="sure">${['Just an idea','Agreed','Written'].map(p=>`<option${p===n.sure?' selected':''}>${p}</option>`).join('')}</select></label></div>
-<div class="row end">${s?'<button type="button" id="del">Remove scene</button>':''}<button type="button" id="no">Cancel</button><button class="go">${s?'Done':'Add scene'}</button></div>`;
+<div class="row end">${s?'<button type="button" id="del">Remove scene</button>':''}<button type="button" id="no">Cancel</button><button type="button" class="go">${s?'Done':'Add scene'}</button></div>`;
 form.hidden=false;form.scrollTop=0;const el=form.elements;
 const others=()=>SCENES.filter(x=>x!==s&&x.part===el.part.value);
 const positions=()=>{const o=others(),was=s&&s.part===el.part.value?SCENES.filter(x=>x.part===s.part).indexOf(s):o.length;el.pos.innerHTML=Array.from({length:o.length+1},(_,i)=>`<option value="${i}"${i===was?' selected':''}>${i?'After '+esc(o[i-1].title):'First'}</option>`).join('')};
 positions();el.part.onchange=positions;el.title.focus();$('#no').onclick=closeForm;
 if(s)$('#del').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){SCENES.splice(SCENES.indexOf(s),1);changed()}else{b.dataset.sure=1;b.textContent='Really remove it?'}};
-form.onsubmit=e=>{e.preventDefault();const v=k=>el[k].value.trim();if(!v('title')){el.title.focus();return}
+const finish=()=>{const v=k=>el[k].value.trim();if(!v('title')){el.title.focus();return}
 const next={part:v('part'),title:v('title'),when:v('when'),film:v('film'),real:v('real'),who:[...form.querySelectorAll('[name=who]:checked')].map(c=>c.value),sure:v('sure')},o=others(),pos=+el.pos.value;
-if(s)SCENES.splice(SCENES.indexOf(s),1);const at=pos<o.length?SCENES.indexOf(o[pos]):o.length?SCENES.indexOf(o[o.length-1])+1:SCENES.length;SCENES.splice(at,0,next);changed();show(order.indexOf(next))}}
+if(s)SCENES.splice(SCENES.indexOf(s),1);const at=pos<o.length?SCENES.indexOf(o[pos]):o.length?SCENES.indexOf(o[o.length-1])+1:SCENES.length;SCENES.splice(at,0,next);changed();show(order.indexOf(next))};
+form.querySelector('.go').onclick=finish;form.onsubmit=e=>e.preventDefault();form.onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox])')){e.preventDefault();finish()}}}
 function changed(){closeForm();show(null);dirty=true;render();if(HOST)push();else $('#save').hidden=false}
 async function push(){const b=$('#save');try{await HOST.save(SCENES);dirty=false;b.hidden=false;b.className='ok';b.textContent='Saved';setTimeout(()=>{if(!dirty)b.hidden=true},1600)}catch(e){b.hidden=false;b.className='';b.textContent=e&&e.stale?'Changed in another tab. Reload':'Not saved. Try again';if(e&&e.stale)b.dataset.stale=1}}
 $('#save').onclick=()=>{if(HOST){$('#save').dataset.stale?HOST.reload():push();return}const doc=new DOMParser().parseFromString(SOURCE,'text/html');doc.getElementById('data').textContent=JSON.stringify(SCENES).replace(/</g,'\\u003c');
