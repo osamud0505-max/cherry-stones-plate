@@ -27,12 +27,21 @@ async function open(key){
   ask.hidden=true;document.body.append(f);
 }
 // Says which thing is wrong, without ever showing the token.
-const reason=(status,key)=>status!==401?'That token is real, but it isn’t allowed into cherry-stones-scenes. On GitHub, give it that repository, with Contents set to Read and write.'
-  :!/^(github_pat_|ghp_)/.test(key)?'That isn’t the token. It starts with github_pat_. Copy it from GitHub and paste it again.'
-  :key.startsWith('github_pat_')&&key.length!==93?'That token is '+key.length+' characters long and a whole one is 93, so it didn’t copy properly. Copy it again.'
-  :'GitHub doesn’t know that token. It may have been replaced or deleted. Make a new one and paste it here.';
-async function start(key){try{await open(key);store.set(key)}catch(e){console.error(e);
-  const bad=[401,403,404].includes(e.status);if(e.status===401)store.set(null);document.getElementById('why').textContent=bad?reason(e.status,key):'The plate couldn’t load. Check your internet and try again.';
+const OWNER='osamud0505-max';
+async function reason(e,key){
+  if(e.status===401)return!/^(github_pat_|ghp_)/.test(key)?'That isn’t the token. It starts with github_pat_. Copy it from GitHub and paste it again.'
+    :key.startsWith('github_pat_')&&key.length!==93?'That token is '+key.length+' characters long and a whole one is 93, so it didn’t copy properly. Copy it again.'
+    :'GitHub doesn’t know that token. It may have been replaced or deleted. Make a new one and paste it here.';
+  const get=async path=>{try{const r=await fetch('https://api.github.com/'+path,{headers:headers(key),cache:'no-store'});return{status:r.status,body:await r.json().catch(()=>null)}}catch(x){return{status:0,body:null}}};
+  const[me,repo,mine]=await Promise.all([get('user'),get('repos/'+OWNER+'/cherry-stones-scenes'),get('user/repos?per_page=100')]);
+  const code=' (GitHub said '+[e.status,me.status,repo.status,mine.status].join(', ')+')',login=me.body&&me.body.login;
+  if(login&&login.toLowerCase()!==OWNER)return'That token belongs to the GitHub account '+login+', but your scenes are in '+OWNER+'. Sign in to that one and make the token there.'+code;
+  if(repo.status===200)return'The token can see cherry-stones-scenes but can’t open what’s in it. Contents needs to be Read and write.'+code;
+  const names=Array.isArray(mine.body)?mine.body.filter(r=>r.private).map(r=>r.name):null;
+  return'This token can’t see cherry-stones-scenes.'+(names?' Private repositories it can see: '+(names.join(', ')||'none')+'.':'')+code;
+}
+async function start(key){const why=document.getElementById('why');why.textContent='Opening…';try{await open(key);store.set(key)}catch(e){console.error(e);
+  const bad=[401,403,404].includes(e.status);if(e.status===401)store.set(null);why.textContent=bad?await reason(e,key):'The plate couldn’t load. Check your internet and try again.';
   document.getElementById('key').value=bad?'':key;ask.hidden=false}} // emptied when it's wrong, so the next paste doesn't land on the end of the old one
 // Plain clicks and keys, not a form: a page that frames this one may block forms.
 const input=document.getElementById('key'),submit=()=>{const k=input.value.replace(/\s/g,'');if(k)start(k)};
