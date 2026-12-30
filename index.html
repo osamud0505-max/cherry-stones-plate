@@ -17,7 +17,7 @@ return{sha:f.sha,data:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f
 const base64=text=>{let s='';for(const b of new TextEncoder().encode(text))s+=String.fromCharCode(b);return btoa(s)};
 const json=v=>JSON.stringify(v).replace(/</g,'\\u003c');
 async function open(key){
-  const[scenes,faces,page]=await Promise.all([read(key,'scenes.json'),read(key,'faces.json'),fetch('plate.txt').then(r=>{if(!r.ok)throw problem(r.status);return r.text()})]);
+  const[scenes,faces,page]=await Promise.all([read(key,'scenes.json'),read(key,'faces.json'),fetch('plate.txt').then(r=>{if(!r.ok)throw problem(0);return r.text()})]);
   let sha=scenes.sha,queue=Promise.resolve();
   const put=async list=>{const r=await fetch(REPO+'scenes.json',{method:'PUT',headers:headers(key),body:JSON.stringify({message:'Update scenes',sha,content:base64(JSON.stringify(list,null,1)+'\n')})});
     if(r.status===409||r.status===422)throw Object.assign(problem(r.status),{stale:true}); // saved from somewhere else first: never overwrite it
@@ -26,11 +26,16 @@ async function open(key){
   const f=document.createElement('iframe');f.title='Scenes';f.srcdoc=page.replace('/*SCENES*/',()=>json(scenes.data)).replace('/*FACES*/',()=>json(faces.data));
   ask.hidden=true;document.body.append(f);
 }
+// Says which thing is wrong, without ever showing the token.
+const reason=(status,key)=>status!==401?'That token is real, but it isn’t allowed into cherry-stones-scenes. On GitHub, give it that repository, with Contents set to Read and write.'
+  :!/^(github_pat_|ghp_)/.test(key)?'That isn’t the token. It starts with github_pat_. Copy it from GitHub and paste it again.'
+  :key.startsWith('github_pat_')&&key.length!==93?'That token is '+key.length+' characters long and a whole one is 93, so it didn’t copy properly. Copy it again.'
+  :'GitHub doesn’t know that token. It may have been replaced or deleted. Make a new one and paste it here.';
 async function start(key){try{await open(key);store.set(key)}catch(e){console.error(e);
-  const bad=[401,403,404].includes(e.status);if(e.status===401)store.set(null);document.getElementById('why').textContent=bad?'That key didn’t work. Check it and paste it again.':'The plate couldn’t load. Check your internet and try again.';
-  if(!bad)document.getElementById('key').value=key;ask.hidden=false}}
+  const bad=[401,403,404].includes(e.status);if(e.status===401)store.set(null);document.getElementById('why').textContent=bad?reason(e.status,key):'The plate couldn’t load. Check your internet and try again.';
+  document.getElementById('key').value=bad?'':key;ask.hidden=false}} // emptied when it's wrong, so the next paste doesn't land on the end of the old one
 // Plain clicks and keys, not a form: a page that frames this one may block forms.
-const input=document.getElementById('key'),submit=()=>{const k=input.value.trim();if(k)start(k)};
+const input=document.getElementById('key'),submit=()=>{const k=input.value.replace(/\s/g,'');if(k)start(k)};
 document.getElementById('go').onclick=submit;input.onkeydown=e=>{if(e.key==='Enter')submit()};
 // Pasting works anywhere on the page, not only in the box.
 document.addEventListener('paste',e=>{if(ask.hidden||e.target===input)return;const t=e.clipboardData&&e.clipboardData.getData('text');if(t){e.preventDefault();input.value=t.trim();input.focus()}});
