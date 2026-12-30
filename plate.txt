@@ -8,7 +8,6 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 .stone:hover .lift,.stone:focus-visible .lift{transform:scale(1.18)}.stone.on .lift{transform:scale(1.4)}
 .stone .halo{opacity:0;transition:opacity .25s}.stone.on .halo,.stone:focus-visible .halo{opacity:1}
 .stone.idea .lift{opacity:.5}
-#blush{opacity:0;transition:opacity .7s}.film #blush{opacity:1}
 #motif{transition:opacity .3s}.open #motif,.peek #motif{opacity:0}
 #mid{position:absolute;inset:19% 17%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#2b2523;pointer-events:none;font-size:calc(var(--k,1)*2.9cqw);line-height:1.32}
 #mid>*{flex:none}.open #mid>*{pointer-events:auto}
@@ -16,17 +15,18 @@ svg{display:block;width:100%;height:100%;overflow:visible}
 #mid .when{font-size:.88em;color:#6f645d;margin:.3em 0 0;max-width:86%}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:focus-visible{outline:2px solid #34558b;outline-offset:3px;border-radius:6px}
-#fruit{width:5em;height:5em;margin:.15em 0 .1em}
-#fruit svg{overflow:visible}#flesh{transition:transform .55s cubic-bezier(.5,0,.8,.4),opacity .5s;transform-origin:60px 74px}
-.real #flesh{transform:scale(.3);opacity:0}#pit{opacity:0;transition:opacity .4s .15s}.real #pit{opacity:1}
-.tabs{display:flex;gap:1.5em;font-size:.88em}.tabs button{color:#7a6e66;padding:.25em 0;border-bottom:.1em solid transparent}
-.tabs button[aria-pressed=true]{color:#2b2523;border-color:#a3182f}
-#say{margin:.5em 0 .7em;max-width:84%;font-size:1.12em;text-wrap:balance}.film #say{font-style:italic;color:#961329}
+#say{margin:.9em 0 1em;max-width:88%;font-size:1.12em;text-wrap:balance}
 .who{display:flex;gap:.8em;justify-content:center}.who div{font-size:.78em;line-height:1.2}
 .who img{display:block;width:3.7em;height:3.7em;border-radius:50%;border:.2em solid;margin:0 auto .2em;object-fit:cover}
 [hidden]{display:none!important}
 .place path{opacity:0;transition:opacity .2s}.place{outline:none}.edit .place{cursor:pointer}.edit .place:hover path,.edit .place:focus-visible path{opacity:1}
-#edit{font-size:.78em;margin-top:.7em;color:#34558b;text-decoration:underline;text-underline-offset:.2em}
+#acts{display:flex;gap:1.1em;align-items:center;justify-content:center;font-size:.86em;margin-top:.9em}
+#open{background:#a3182f;color:#fff;padding:.4em 1em;border-radius:.4em}#edit{color:#34558b;text-decoration:underline;text-underline-offset:.2em}
+#page{position:fixed;inset:0;display:flex;flex-direction:column;background:#f6efe2;color:#2b2523;font-size:17px;color-scheme:light}
+#page header{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid #d8ccb9;font-size:15px}#page header button{color:#34558b;padding:6px 0}#page output{margin-left:auto;color:#6f645d}#page output.bad{color:#a3182f}
+#page>div{flex:1;min-height:0;display:flex;flex-direction:column;width:min(720px,100%);margin:0 auto;box-sizing:border-box;padding:20px 24px 0}
+#page h1{font-size:28px;line-height:1.15;margin:0}#page p{margin:5px 0 0;color:#6f645d}#page .sum{color:#2b2523;font-style:italic}
+#page textarea{flex:1;min-height:0;margin-top:14px;padding:14px 0 40px;border:0;border-top:1px solid #d8ccb9;outline:0;resize:none;background:none;color:inherit;font:inherit;font-size:18px;line-height:1.6}
 #save{position:fixed;right:16px;bottom:16px;background:#a3182f;color:#fff;font-size:17px;padding:11px 18px;border-radius:8px}
 #save.ok{background:#3d6b4c;pointer-events:none}
 #form{position:fixed;inset:0;margin:auto;width:min(560px,100vw - 32px);height:fit-content;max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:22px 26px;background:#f6efe2;color:#2b2523;border-radius:12px;box-shadow:0 12px 50px #000a;font-size:16px;color-scheme:light}
@@ -41,9 +41,7 @@ fieldset input{position:absolute;opacity:0}fieldset img{width:30px;height:30px;b
 </style></head><body><div id="plate"><svg viewBox="0 0 1000 1000"><defs>
 <radialGradient id="rim" gradientUnits="userSpaceOnUse" cx="430" cy="400" r="600"><stop offset="0" stop-color="#f6efe2"/><stop offset=".7" stop-color="#ece3d3"/><stop offset="1" stop-color="#cfc4b1"/></radialGradient>
 <radialGradient id="well" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f7f1e6"/><stop offset=".86" stop-color="#f3ecdf"/><stop offset=".97" stop-color="#dfd4c2"/><stop offset="1" stop-color="#e9dfce"/></radialGradient>
-<radialGradient id="bl"><stop offset="0" stop-color="#e58a96" stop-opacity=".12"/><stop offset=".7" stop-color="#e07687" stop-opacity=".2"/><stop offset="1" stop-color="#d9566c" stop-opacity=".42"/></radialGradient>
 <radialGradient id="pitg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#e6bf90"/><stop offset=".5" stop-color="#bd8152"/><stop offset="1" stop-color="#6e3a26"/></radialGradient>
-<radialGradient id="che" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#e2425a"/><stop offset=".42" stop-color="#a9142e"/><stop offset="1" stop-color="#4c0716"/></radialGradient>
 <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
 <symbol id="stone" viewBox="-30 -30 60 60" overflow="visible"><path d="M-2-27C14-29 27-16 27 1 27 17 15 28 0 28-16 28-27 16-27 0-27-15-16-26-2-27Z" fill="url(#pitg)"/><path d="M-27 2C-24 19-12 28 0 28 15 28 27 17 27 1 20 17 8 20-5 17-15 15-22 10-27 2Z" fill="#8f1530" opacity=".42"/><path d="M3-27C17-15 20 9 9 27" fill="none" stroke="#5d2e1e" stroke-width="2.6" opacity=".7"/><path d="M8-26C22-13 24 9 14 25" fill="none" stroke="#f0cda2" stroke-width="1.6" opacity=".55"/><path d="M-4-20C-9-12-10-4-8 4M-15-6C-15 0-14 5-11 9" fill="none" stroke="#6e3a26" stroke-width="1.4" stroke-linecap="round" opacity=".35"/><path d="M-19-9C-17-15-13-19-8-20" fill="none" stroke="#fff3df" stroke-width="4" stroke-linecap="round" opacity=".6"/></symbol>
 </defs>
@@ -51,16 +49,16 @@ fieldset input{position:absolute;opacity:0}fieldset img{width:30px;height:30px;b
 <g id="dish"><circle cx="500" cy="500" r="494" fill="url(#rim)"/><circle cx="500" cy="500" r="491" fill="none" stroke="#fffaf0" stroke-width="3" opacity=".7"/>
 <g id="key" fill="none" stroke="#34558b" stroke-width="3.2" stroke-linejoin="miter"></g>
 <circle cx="500" cy="500" r="327" fill="url(#well)"/><circle cx="500" cy="500" r="327" fill="none" stroke="#34558b" stroke-width="2.4"/>
-<circle id="blush" cx="500" cy="500" r="326" fill="url(#bl)"/>
 <g id="motif" fill="none" stroke="#34558b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M452 560C455 500 485 440 540 405M556 575C566 510 560 450 540 405"/><path d="M540 405C575 370 625 368 655 392 620 425 575 428 540 405ZM540 405C580 398 615 394 655 392"/><circle cx="446" cy="604" r="44" fill="#a3182f" stroke="none"/><circle cx="560" cy="620" r="44" fill="#a3182f" stroke="none"/><path d="M424 596C426 585 433 578 442 576M538 612C540 601 547 594 556 592" stroke="#f7d9d3"/></g></g>
 <g id="words"></g><g id="places"></g><g id="stones"></g></svg>
-<div id="mid" aria-live="polite"></div><form id="form" hidden></form></div><button id="save" hidden>Save my plate</button>
+<div id="mid" aria-live="polite"></div><form id="form" hidden></form></div><section id="page" hidden></section><button id="save" hidden>Save my plate</button>
 <script type="application/json" id="data">/*SCENES*/</script><script>
 const SOURCE=document.documentElement.outerHTML; // the untouched page, used to save a new copy
 let HOST=null;try{HOST=window.parent!==window&&window.parent.__plate||null}catch(e){} // set when the live version holds this page: it saves for us
 const CAN_EDIT=!!HOST||window.top===window; // editing is off when the plate sits inside Notion
 const PARTS=["This year","Next year","Sometime","Never"];
 const SCENES=JSON.parse(document.getElementById("data").textContent);
+for(const s of SCENES){if(!('what' in s)){s.what=s.real||s.film||'';if(s.real&&s.film)s.notes=[s.notes,s.film].filter(Boolean).join('\n\n')}delete s.film;delete s.real;s.notes=s.notes||''}
 const FACES=/*FACES*/;
 const $=s=>document.querySelector(s),plate=$('#plate'),mid=$('#mid');
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -69,7 +67,7 @@ const at=(deg,r)=>{const a=(deg-90)*Math.PI/180;return[500+r*Math.cos(a),500+r*M
 {const N=64,w=360/N,r0=461,h=5.4;let d='';for(let i=0;i<N;i++)d+='M'+[[0,0],[0,4],[4,4],[4,1.5],[1.8,1.5],[1.8,2.7]].map(([u,v])=>at((i+u/5.2)*w,r0+v*h).map(n=>n.toFixed(1))).join('L');
 $('#key').innerHTML=`<path d="${d}"/><circle cx="500" cy="500" r="${r0}"/>`}
 // The rhyme, one part per quarter, clockwise from the top
-const MIN=5;let order=[],cur=null,dirty=false;
+const MIN=5;let order=[],cur=null,dirty=false,edits=0;const touch=()=>{dirty=true;edits++};
 function render(){let words='',places='',stones='';order=[];
 PARTS.forEach((p,q)=>{
   const low=q===1||q===2,r=low?367:345,[a,b]=low?[(q+1)*90,q*90]:[q*90,(q+1)*90],A=at(a,r),B=at(b,r);
@@ -85,30 +83,35 @@ PARTS.forEach((p,q)=>{
 });
 $('#words').innerHTML=words;$('#places').innerHTML=places;$('#stones').innerHTML=stones;wire()}
 function fits(){const b=plate.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2,R=b.width*.316;const g=document.createRange();
-return[...mid.querySelectorAll('h1,.when,.tabs,#say,.who')].every(e=>{g.selectNodeContents(e);return[...g.getClientRects()].every(q=>[[q.left,q.top],[q.right,q.top],[q.left,q.bottom],[q.right,q.bottom]].every(([x,y])=>Math.hypot(x-cx,y-cy)<=R))})}
-function fit(){const y=$("#say"),t=y.textContent,s=order[cur];y.style.minHeight="";y.textContent=(s.film||"").length>(s.real||"").length?s.film:s.real||t;let k=1.04;do{k-=.04;mid.style.setProperty('--k',k)}while(k>.6&&!fits());const m=y.offsetHeight;y.textContent=t;y.style.minHeight=m+"px"}
-function fill(s){mid.innerHTML=`<h1>${esc(s.title)}</h1><p class="when">${esc(s.when)}</p>
-<button id="fruit" aria-label="Switch version"><svg viewBox="0 0 120 120"><ellipse cx="63" cy="112" rx="30" ry="5" fill="#2a120c" opacity=".22"/><g id="pit"><use href="#stone" x="35" y="58" width="50" height="50" transform="rotate(12 60 83)"/></g><g id="flesh"><path d="M60 42C62 26 70 12 86 4" fill="none" stroke="#5f6b2f" stroke-width="4" stroke-linecap="round"/><path d="M60 42C72 32 98 37 99 68 100 94 82 111 60 111 38 111 20 94 21 68 22 37 48 32 60 42Z" fill="url(#che)"/><path d="M48 43C55 49 65 49 72 43" fill="none" stroke="#3d0612" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M34 66C35 56 40 51 46 50" fill="none" stroke="#ffd9d6" stroke-width="5" stroke-linecap="round" opacity=".75"/></g></svg></button>
-<div class="tabs"${s.film&&s.real?"":" hidden"}><button data-v="film">The film in Thea’s head</button><button data-v="real">What really happens</button></div><p id="say"></p>
-<div class="who" style="font-size:${Math.min(1,5/(s.who||[]).length)}em">${(s.who||[]).map(w=>{const f=FACES[w];return f?`<div><img alt="" src="${f.img}" style="border-color:${f.ring}">${esc(f.name)}</div>`:`<div>${esc(w)}</div>`}).join('')}</div>${CAN_EDIT?'<button id="edit">Change this scene</button>':''}`;if(CAN_EDIT)$('#edit').onclick=()=>edit(order[cur]);
-mid.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));$('#fruit').onclick=()=>order[cur].film&&order[cur].real&&view(plate.classList.contains('film')?'real':'film')}
-function view(v){plate.classList.toggle('film',v==='film');plate.classList.toggle('real',v==='real');$('#say').textContent=order[cur][v]||'Not decided yet.';mid.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));fit()}
+return[...mid.querySelectorAll('h1,.when,#say,.who,#acts')].every(e=>{g.selectNodeContents(e);return[...g.getClientRects()].every(q=>[[q.left,q.top],[q.right,q.top],[q.left,q.bottom],[q.right,q.bottom]].every(([x,y])=>Math.hypot(x-cx,y-cy)<=R))})}
+function fit(){let k=1.04;do{k-=.04;mid.style.setProperty('--k',k)}while(k>.6&&!fits())}
+function fill(s){mid.innerHTML=`<h1>${esc(s.title)}</h1><p class="when">${esc(s.when)}</p><p id="say">${esc(s.what||"Nothing written yet.")}</p>
+<div class="who" style="font-size:${Math.min(1,5/(s.who||[]).length)}em">${(s.who||[]).map(w=>{const f=FACES[w];return f?`<div><img alt="" src="${f.img}" style="border-color:${f.ring}">${esc(f.name)}</div>`:`<div>${esc(w)}</div>`}).join('')}</div><div id="acts">${CAN_EDIT||s.notes?'<button id="open">Open its page</button>':''}${CAN_EDIT?'<button id="edit">Change this scene</button>':''}</div>`;
+if($('#open'))$('#open').onclick=()=>openPage(s);if(CAN_EDIT)$('#edit').onclick=()=>edit(s);fit()}
 function show(i){cur=i;plate.classList.remove('peek');plate.classList.toggle('open',i!==null);document.querySelectorAll('.stone').forEach(g=>g.classList.toggle('on',+g.dataset.i===i));
-if(i===null){mid.innerHTML='';plate.classList.remove('film','real')}else{fill(order[i]);view(order[i].film||!order[i].real?'film':'real')}}
+if(i===null){mid.innerHTML=''}else fill(order[i])}
 function wire(){document.querySelectorAll('.stone').forEach(g=>{const i=+g.dataset.i;g.onclick=()=>show(cur===i?null:i);
 g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}};
 g.onmouseenter=()=>{if(cur===null){plate.classList.add('peek');mid.innerHTML=`<h1>${esc(order[i].title)}</h1>`;mid.style.setProperty('--k',1)}};
 g.onmouseleave=()=>{if(cur===null){plate.classList.remove('peek');mid.innerHTML=''}}});
 if(CAN_EDIT)document.querySelectorAll('.place').forEach(g=>{g.onclick=()=>edit(null,PARTS[g.dataset.p]);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}}})}
 $('#bg').onclick=$('#dish').onclick=()=>show(null);
-addEventListener('keydown',e=>{if(!$('#form').hidden){if(e.key==='Escape')closeForm();return}if(e.key==='Escape')show(null);if(cur!==null&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))show((cur+(e.key==='ArrowRight'?1:-1)+order.length)%order.length)});
+addEventListener('keydown',e=>{if(!page.hidden){if(e.key==='Escape')closePage();return}if(!$('#form').hidden){if(e.key==='Escape')closeForm();return}if(e.key==='Escape')show(null);if(cur!==null&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))show((cur+(e.key==='ArrowRight'?1:-1)+order.length)%order.length)});
 // Adding and changing scenes
-const form=$('#form');
+const form=$('#form'),page=$('#page');
+// A scene's own page: one long piece of writing that saves itself shortly after the typing stops
+let timer=null;
+const status=(t,bad)=>{const o=page.querySelector('output');if(o){o.textContent=t;o.className=bad?'bad':''}};
+function openPage(s){page.innerHTML=`<header><button id="back">Back to the plate</button><output></output></header><div><h1>${esc(s.title)}</h1><p>${esc(s.when)}</p>${s.what?`<p class="sum">${esc(s.what)}</p>`:''}<textarea aria-label="Everything about this scene" placeholder="Write anything about this scene…"${CAN_EDIT?'':' readonly'}></textarea></div>`;
+const t=page.querySelector('textarea');t.value=s.notes;page.hidden=false;t.focus();t.setSelectionRange(0,0);t.scrollTop=0;$('#back').onclick=closePage;
+t.oninput=()=>{s.notes=t.value;touch();status(HOST?'Saving…':'');if(HOST){clearTimeout(timer);timer=setTimeout(push,1500)}else $('#save').hidden=false};
+t.onblur=()=>{if(timer)push()}}
+function closePage(){if(timer)push();page.hidden=true;page.innerHTML=''}
 function closeForm(){form.hidden=true;form.innerHTML=''}
-function edit(s,part){show(null);const n=s||{part,title:'',when:'',film:'',real:'',who:[],sure:'Agreed'};
+function edit(s,part){show(null);const n=s||{part,title:'',when:'',what:'',notes:'',who:[],sure:'Agreed'};
 form.innerHTML=`<h2>${s?'Change this scene':'New scene'}</h2>
 <label>Name<input name="title" required value="${esc(n.title)}"></label><label>Where and when<input name="when" value="${esc(n.when)}"></label>
-<label>The film in Thea’s head<textarea name="film" rows="2">${esc(n.film)}</textarea></label><label>What really happens<textarea name="real" rows="2">${esc(n.real)}</textarea></label>
+<label>What happens, in a line or two<textarea name="what" rows="3">${esc(n.what)}</textarea></label>
 <fieldset><legend>Who’s in it</legend>${Object.entries(FACES).map(([k,f])=>`<label><input type="checkbox" name="who" value="${k}"${n.who.includes(k)?' checked':''}><img alt="" src="${f.img}">${esc(f.name)}</label>`).join('')}</fieldset>
 <div class="row"><label>Part<select name="part">${PARTS.map(p=>`<option${p===n.part?' selected':''}>${p}</option>`).join('')}</select></label><label>Place in that part<select name="pos"></select></label><label>How sure<select name="sure">${['Just an idea','Agreed','Written'].map(p=>`<option${p===n.sure?' selected':''}>${p}</option>`).join('')}</select></label></div>
 <div class="row end">${s?'<button type="button" id="del">Remove scene</button>':''}<button type="button" id="no">Cancel</button><button type="button" class="go">${s?'Done':'Add scene'}</button></div>`;
@@ -118,11 +121,12 @@ const positions=()=>{const o=others(),was=s&&s.part===el.part.value?SCENES.filte
 positions();el.part.onchange=positions;el.title.focus();$('#no').onclick=closeForm;
 if(s)$('#del').onclick=e=>{const b=e.currentTarget;if(b.dataset.sure){SCENES.splice(SCENES.indexOf(s),1);changed()}else{b.dataset.sure=1;b.textContent='Really remove it?'}};
 const finish=()=>{const v=k=>el[k].value.trim();if(!v('title')){el.title.focus();return}
-const next={part:v('part'),title:v('title'),when:v('when'),film:v('film'),real:v('real'),who:[...form.querySelectorAll('[name=who]:checked')].map(c=>c.value),sure:v('sure')},o=others(),pos=+el.pos.value;
+const next={...n,part:v('part'),title:v('title'),when:v('when'),what:v('what'),who:[...form.querySelectorAll('[name=who]:checked')].map(c=>c.value),sure:v('sure')},o=others(),pos=+el.pos.value;
 if(s)SCENES.splice(SCENES.indexOf(s),1);const at=pos<o.length?SCENES.indexOf(o[pos]):o.length?SCENES.indexOf(o[o.length-1])+1:SCENES.length;SCENES.splice(at,0,next);changed();show(order.indexOf(next))};
 form.querySelector('.go').onclick=finish;form.onsubmit=e=>e.preventDefault();form.onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox])')){e.preventDefault();finish()}}}
-function changed(){closeForm();show(null);dirty=true;render();if(HOST)push();else $('#save').hidden=false}
-async function push(){const b=$('#save');try{await HOST.save(SCENES);dirty=false;b.hidden=false;b.className='ok';b.textContent='Saved';setTimeout(()=>{if(!dirty)b.hidden=true},1600)}catch(e){b.hidden=false;b.className='';b.textContent=e&&e.stale?'Changed in another tab. Reload':'Not saved. Try again';if(e&&e.stale)b.dataset.stale=1}}
+function changed(){closeForm();show(null);touch();render();if(HOST)push();else $('#save').hidden=false}
+async function push(){clearTimeout(timer);timer=null;const b=$('#save'),mine=edits;try{await HOST.save(SCENES);if(mine!==edits)return;dirty=false;b.className='ok';b.textContent='Saved';b.hidden=!page.hidden;status('Saved');setTimeout(()=>{if(!dirty)b.hidden=true},1600)}
+catch(e){const stale=e&&e.stale;b.hidden=false;b.className='';b.textContent=stale?'Changed in another tab. Reload':'Not saved. Try again';if(stale)b.dataset.stale=1;status(stale?'Not saved. Copy your writing before you reload':'Not saved',true)}}
 $('#save').onclick=()=>{if(HOST){$('#save').dataset.stale?HOST.reload():push();return}const doc=new DOMParser().parseFromString(SOURCE,'text/html');doc.getElementById('data').textContent=JSON.stringify(SCENES).replace(/</g,'\\u003c');
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+doc.documentElement.outerHTML],{type:'text/html'}));a.download='cherry-stones-plate.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);dirty=false;$('#save').hidden=true};
 addEventListener('beforeunload',e=>{if(dirty)e.preventDefault()});
